@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — FoodBridge</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body data-auth-page="register">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">FB</span><span>FoodBridge</span></a>
+      <div class="nav-actions">
+        <a href="/pages/login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="card auth-card">
+      <h1 style="margin:0 0 6px;color:var(--green-dark);">Create a FoodBridge Account</h1>
+      <p class="muted" style="margin:0 0 18px;">Organizations (Hotel, NGO, Municipal, Bio-Reactor) require Admin approval before operating.</p>
+      <div id="auth-alert" class="alert alert-error hidden"></div>
+      <form id="register-form" class="form-grid">
+        <div class="form-group">
+          <label for="role">Role</label>
+          <select id="role" name="role" required>
+            <option value="hotel">Hotel / Restaurant Owner</option>
+            <option value="ngo">NGO Representative</option>
+            <option value="volunteer">Volunteer</option>
+            <option value="municipal">Municipal Authority</option>
+            <option value="bioreactor">Bio-Reactor Facility Manager</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+        <div class="form-group full">
+          <label for="password">Password (minimum 8 characters)</label>
+          <input type="password" id="password" name="password" minlength="8" required />
+        </div>
+
+        <div id="org-fields" class="form-group full" style="border-top:1px solid var(--grey-border);padding-top:14px;">
+          <strong style="color:var(--green-dark);margin-bottom:8px;">Organization / Service Details</strong>
+          <div class="form-grid">
+            <div class="form-group org-only">
+              <label for="orgName">Organization / Facility Name</label>
+              <input type="text" id="orgName" name="orgName" />
+            </div>
+            <div class="form-group org-only">
+              <label for="orgCity">City</label>
+              <input type="text" id="orgCity" name="orgCity" value="Bengaluru" />
+            </div>
+            <div class="form-group org-only">
+              <label for="orgDistrict">District</label>
+              <input type="text" id="orgDistrict" name="orgDistrict" value="Bengaluru Urban" />
+            </div>
+            <div class="form-group org-only">
+              <label for="orgAddress">Address</label>
+              <input type="text" id="orgAddress" name="orgAddress" />
+            </div>
+            <div class="form-group geo-only">
+              <label for="orgLat">Latitude</label>
+              <input type="number" step="any" id="orgLat" name="orgLat" value="12.9716" />
+            </div>
+            <div class="form-group geo-only">
+              <label for="orgLng">Longitude</label>
+              <input type="number" step="any" id="orgLng" name="orgLng" value="77.5946" />
+            </div>
+            <div class="form-group vol-only hidden">
+              <label for="preferredAreas">Preferred Service Areas</label>
+              <input type="text" id="preferredAreas" name="preferredAreas" placeholder="e.g. Indiranagar, Koramangala" />
+            </div>
+            <div class="form-group vol-only hidden">
+              <label for="vehicleType">Vehicle Type</label>
+              <input type="text" id="vehicleType" name="vehicleType" value="Two-Wheeler" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+      </form>
+      <p style="margin:14px 0 0;font-size:0.88rem;">Already registered? <a href="/pages/login.html">Sign in here</a></p>
+    </div>
+  </main>
+  <script type="module" src="/js/authPages.js"></script>
+</body>
+</html>

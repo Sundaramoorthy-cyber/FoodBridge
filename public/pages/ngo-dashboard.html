@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Dashboard — FoodBridge</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">FB</span><span>FoodBridge</span></a>
+      <button type="button" class="nav-toggle" id="nav-toggle">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="/pages/scarcity.html">Scarcity Map &amp; Reports</a>
+        <a href="/pages/analytics.html">Analytics</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container dashboard-shell">
+    <div class="dashboard-header">
+      <div>
+        <h1>NGO Representative Dashboard</h1>
+        <p class="muted" id="ngo-subtitle">Loading NGO profile...</p>
+      </div>
+      <div id="approval-badge-wrap"></div>
+    </div>
+
+    <div id="approval-banner" class="alert alert-warning hidden"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Food Received</div><div class="kpi-val" id="kpi-kg">0 kg</div></div>
+      <div class="kpi-card"><div class="kpi-label">Meals Distributed</div><div class="kpi-val" id="kpi-meals">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">People Supported</div><div class="kpi-val" id="kpi-people">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active / Completed</div><div class="kpi-val" id="kpi-counts">0 / 0</div></div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="requests-tab">Incoming &amp; Active Requests</button>
+      <button type="button" class="tab-btn" data-tab="browse-tab">Browse Available Donations</button>
+    </div>
+
+    <!-- Requests Tab -->
+    <section id="requests-tab" class="card tab-panel">
+      <h2 class="card-title">Distribution Requests &amp; Volunteer Tracking</h2>
+      <div class="toolbar">
+        <input type="text" id="req-search" placeholder="Search food, hotel, city..." />
+        <input type="text" id="req-location" placeholder="Filter location..." />
+        <input type="number" id="req-min-qty" placeholder="Min kg" min="0" />
+        <select id="req-status">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Accepted">Accepted</option>
+          <option value="Volunteer Assigned">Volunteer Assigned</option>
+          <option value="Completed">Completed</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+        <button type="button" class="btn btn-outline btn-sm" id="req-filter-btn">Filter</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hotel &amp; Food</th>
+              <th>Qty / Meals</th>
+              <th>Distance</th>
+              <th>Request Status</th>
+              <th>Volunteer Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="requests-tbody"></tbody>
+        </table>
+      </div>
+      <div id="requests-pagination"></div>
+    </section>
+
+    <!-- Browse Available Donations -->
+    <section id="browse-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Available Edible Donations Across Network</h2>
+      <div class="toolbar">
+        <input type="text" id="avail-search" placeholder="Search food or hotel..." />
+        <input type="text" id="avail-location" placeholder="City or district..." />
+        <button type="button" class="btn btn-outline btn-sm" id="avail-filter-btn">Search</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hotel</th>
+              <th>Category</th>
+              <th>Qty / Meals</th>
+              <th>Deadline</th>
+              <th>Distance</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="avail-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Assign Volunteer Modal -->
+  <div id="vol-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--green-dark);">Assign Volunteer</h3>
+      <div class="form-group">
+        <label for="vol-select">Available Volunteers</label>
+        <select id="vol-select"></select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="vol-modal-close">Cancel</button>
+        <button type="button" class="btn btn-primary" id="vol-modal-assign">Assign Volunteer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Distribution Modal -->
+  <div id="dist-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--green-dark);">Confirm Final Distribution</h3>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-group">
+          <label for="dist-people">People Supported</label>
+          <input type="number" id="dist-people" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="dist-notes">Distribution Notes</label>
+          <textarea id="dist-notes" rows="2" placeholder="Community kitchen / shelter distribution details"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="dist-modal-close">Cancel</button>
+        <button type="button" class="btn btn-primary" id="dist-modal-confirm">Confirm Distribution</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/ngo.js"></script>
+</body>
+</html>

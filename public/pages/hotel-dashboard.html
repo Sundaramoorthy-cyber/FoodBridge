@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Dashboard — FoodBridge</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">FB</span><span>FoodBridge</span></a>
+      <button type="button" class="nav-toggle" id="nav-toggle">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="/pages/scarcity.html">Scarcity Map</a>
+        <a href="/pages/analytics.html">Analytics</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container dashboard-shell">
+    <div class="dashboard-header">
+      <div>
+        <h1>Hotel / Restaurant Dashboard</h1>
+        <p class="muted" id="hotel-subtitle">Loading hotel profile...</p>
+      </div>
+      <div id="approval-badge-wrap"></div>
+    </div>
+
+    <div id="approval-banner" class="alert alert-warning hidden"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Edible Food Logged</div><div class="kpi-val" id="kpi-edible">0 kg</div></div>
+      <div class="kpi-card"><div class="kpi-label">Estimated Meals</div><div class="kpi-val" id="kpi-meals">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Non-Edible Waste</div><div class="kpi-val" id="kpi-waste">0 kg</div></div>
+      <div class="kpi-card"><div class="kpi-label">Completed</div><div class="kpi-val" id="kpi-completed">0</div></div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="submit-tab">Submit Food / Waste Entry</button>
+      <button type="button" class="tab-btn" data-tab="history-tab">Donation &amp; Waste History</button>
+      <button type="button" class="tab-btn" data-tab="waste-tab">Organic Waste Collection</button>
+      <button type="button" class="tab-btn" data-tab="profile-tab">Hotel Details</button>
+    </div>
+
+    <!-- Submit Entry Tab -->
+    <section id="submit-tab" class="card tab-panel">
+      <h2 class="card-title">Submit Food or Organic Waste Entry</h2>
+      <div id="donation-alert" class="alert hidden"></div>
+      <form id="donation-form" class="form-grid" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="foodType">Stream Type</label>
+          <select id="foodType" name="foodType" required>
+            <option value="EDIBLE">EDIBLE (Surplus Safe Meals)</option>
+            <option value="NON-EDIBLE">NON-EDIBLE (Organic Kitchen Waste)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <input type="text" id="category" name="category" placeholder="e.g. Cooked Rice &amp; Curry / Vegetable Trimmings" required />
+        </div>
+        <div class="form-group full">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="2" required placeholder="Describe preparation, packaging, and contents"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="quantityKg">Quantity (kg)</label>
+          <input type="number" step="0.1" min="0.1" id="quantityKg" name="quantityKg" required />
+        </div>
+        <div class="form-group">
+          <label for="estimatedMeals">Estimated Meals (for Edible)</label>
+          <input type="number" min="0" id="estimatedMeals" name="estimatedMeals" value="0" />
+        </div>
+        <div class="form-group">
+          <label for="preparationTime">Preparation Time</label>
+          <input type="datetime-local" id="preparationTime" name="preparationTime" required />
+        </div>
+        <div class="form-group">
+          <label for="collectionDeadline">Collection Deadline</label>
+          <input type="datetime-local" id="collectionDeadline" name="collectionDeadline" required />
+        </div>
+        <div class="form-group">
+          <label for="storageConditions">Storage Conditions</label>
+          <input type="text" id="storageConditions" name="storageConditions" placeholder="e.g. Chilled at 4°C in sealed food-grade containers" required />
+        </div>
+        <div class="form-group">
+          <label for="transportConditions">Transport Conditions</label>
+          <input type="text" id="transportConditions" name="transportConditions" placeholder="e.g. Insulated crates required" required />
+        </div>
+        <div class="form-group full">
+          <label for="image">Food / Container Image (optional, max 5MB)</label>
+          <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" />
+        </div>
+        <div class="form-group full" id="untouched-wrap">
+          <label class="checkbox-row">
+            <input type="checkbox" id="untouchedDeclaration" name="untouchedDeclaration" />
+            <span><strong>Food Safety Declaration:</strong> I certify this food is untouched, hygienically stored, and was never served from customer plates.</span>
+          </label>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" id="submit-donation-btn">Submit Entry</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- History Tab -->
+    <section id="history-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Donation &amp; Entry History</h2>
+      <div class="toolbar">
+        <input type="text" id="hist-search" placeholder="Search category or description..." />
+        <select id="hist-type">
+          <option value="">All Types</option>
+          <option value="EDIBLE">EDIBLE</option>
+          <option value="NON-EDIBLE">NON-EDIBLE</option>
+        </select>
+        <select id="hist-sort">
+          <option value="created_at:DESC">Newest First</option>
+          <option value="quantity_kg:DESC">Highest Quantity</option>
+          <option value="collection_deadline:ASC">Earliest Deadline</option>
+        </select>
+        <button type="button" class="btn btn-outline btn-sm" id="hist-filter-btn">Apply</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Photo</th>
+              <th>Type &amp; Category</th>
+              <th>Qty / Meals</th>
+              <th>Deadline</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+      <div id="history-pagination"></div>
+    </section>
+
+    <!-- Organic Waste Tab -->
+    <section id="waste-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Register Kitchen Organic Waste</h2>
+      <form id="direct-waste-form" class="form-grid" style="margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--grey-border);">
+        <div class="form-group"><label for="w-cat">Waste Category</label><input type="text" id="w-cat" required placeholder="e.g. Fruit Peels, Coffee Grounds" /></div>
+        <div class="form-group"><label for="w-qty">Quantity (kg)</label><input type="number" step="0.1" min="0.1" id="w-qty" required /></div>
+        <div class="form-group full"><label for="w-desc">Notes / Container Details</label><input type="text" id="w-desc" placeholder="Sealed organic bin at loading dock" /></div>
+        <div class="form-group full"><button type="submit" class="btn btn-secondary btn-sm">Register Organic Waste</button></div>
+      </form>
+      <h2 class="card-title">Organic Waste Records &amp; Bio-Reactor Scheduling</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Qty (kg)</th>
+              <th>Status</th>
+              <th>Bio-Reactor / Schedule</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="waste-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hotel Profile Tab -->
+    <section id="profile-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Hotel Registration Details</h2>
+      <form id="hotel-profile-form" class="form-grid">
+        <div class="form-group"><label for="h-name">Hotel Name</label><input type="text" id="h-name" required /></div>
+        <div class="form-group"><label for="h-phone">Contact Phone</label><input type="tel" id="h-phone" required /></div>
+        <div class="form-group"><label for="h-city">City</label><input type="text" id="h-city" required /></div>
+        <div class="form-group"><label for="h-district">District</label><input type="text" id="h-district" required /></div>
+        <div class="form-group full"><label for="h-address">Address</label><input type="text" id="h-address" required /></div>
+        <div class="form-group"><label for="h-lat">Latitude</label><input type="number" step="any" id="h-lat" required /></div>
+        <div class="form-group"><label for="h-lng">Longitude</label><input type="number" step="any" id="h-lng" required /></div>
+        <div class="form-group full"><button type="submit" class="btn btn-primary">Save Hotel Profile</button></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Nearby NGO Modal -->
+  <div id="ngo-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--green-dark);">Send Edible Donation to Nearby NGO</h3>
+      <p class="muted" id="ngo-modal-desc"></p>
+      <div class="form-group">
+        <label for="nearby-ngo-select">Approved NGOs (sorted by Haversine distance)</label>
+        <select id="nearby-ngo-select"></select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="ngo-modal-close">Cancel</button>
+        <button type="button" class="btn btn-primary" id="ngo-modal-send">Send Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bio-Reactor Schedule Modal -->
+  <div id="waste-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-top:0;color:var(--green-dark);">Schedule Organic Waste Collection</h3>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-group"><label for="br-select">Nearby Bio-Reactor</label><select id="br-select"></select></div>
+        <div class="form-group"><label for="br-date">Scheduled Date/Time</label><input type="datetime-local" id="br-date" required /></div>
+        <div class="form-group"><label for="br-vehicle">Vehicle Info</label><input type="text" id="br-vehicle" placeholder="e.g. KA-01-FB-4421 Tipping Van" required /></div>
+        <div class="form-group"><label for="br-person">Authorized Personnel</label><input type="text" id="br-person" placeholder="e.g. Ramesh K." required /></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="waste-modal-close">Cancel</button>
+        <button type="button" class="btn btn-primary" id="waste-modal-save">Schedule Collection</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/hotel.js"></script>
+</body>
+</html>

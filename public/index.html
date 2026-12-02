@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge — Food Waste Redistribution &amp; Bio-Energy Platform</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/landing.css" />
+</head>
+<body>
+  <!-- 1. Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">FB</span>
+        <span>FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#intro">Ecosystem</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#impact">Live Impact</a>
+        <a href="/pages/scarcity.html">Scarcity Map</a>
+        <a href="/pages/analytics.html">Analytics</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions">
+        <a href="/pages/login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/pages/register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge badge-green" style="background:rgba(216,243,220,0.2);color:#d8f3dc;margin-bottom:12px;">Zero-Waste Circular Food Network</span>
+        <h1>Connecting Surplus Food to Communities &amp; Organic Waste to Clean Energy</h1>
+        <p>
+          FoodBridge coordinates hotels, NGOs, volunteers, municipal authorities, and bio-reactor facilities
+          to eliminate edible food waste, prioritize high-scarcity neighborhoods, and convert unavoidable organic waste into biogas and organic manure.
+        </p>
+        <div class="hero-actions">
+          <a href="/pages/register.html" class="btn btn-secondary">Join as a Partner</a>
+          <a href="/pages/scarcity.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.5);background:transparent;">Explore Scarcity Map</a>
+          <a href="/pages/analytics.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.5);background:transparent;">Live Analytics</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <strong style="font-size:1.08rem;">Platform Guarantees &amp; Live Safeguards</strong>
+        <ul>
+          <li><strong>Strict Food Safety:</strong> Backend rejects expired deadlines, plate leftovers, and unverified storage/transport entries.</li>
+          <li><strong>Haversine Proximity Routing:</strong> Matches hotels to the closest approved NGOs and bio-reactors.</li>
+          <li><strong>SQL Scarcity Scoring:</strong> Aggregates demand vs. completed supply per area with configurable thresholds.</li>
+          <li><strong>Transparent Bio-Energy:</strong> Biogas (m&sup3;) &amp; manure (kg) are logged strictly by facility managers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Project Introduction -->
+  <section class="section section-alt" id="intro">
+    <div class="container">
+      <div class="section-header">
+        <h2>Six Connected Roles in One Coordinated Ecosystem</h2>
+        <p>
+          Every organization (Hotel, NGO, Municipal Authority, Bio-Reactor) is verified by an Administrator before operating,
+          ensuring full accountability across both edible redistribution and organic waste recovery.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-green">Hotels &amp; Restaurants</span>
+          <h3 class="card-title" style="margin-top:10px;">Source Separation &amp; Logging</h3>
+          <p class="muted">Log untouched surplus meals with photos and deadlines, or register kitchen organic waste for scheduled bio-reactor pickup.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">NGOs &amp; Volunteers</span>
+          <h3 class="card-title" style="margin-top:10px;">Verified Last-Mile Rescue</h3>
+          <p class="muted">NGOs accept nearby donations, dispatch available volunteers with route previews, and confirm final people supported.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">Bio-Reactors &amp; Municipal</span>
+          <h3 class="card-title" style="margin-top:10px;">Waste-to-Energy &amp; Oversight</h3>
+          <p class="muted">Facilities process organic waste into biogas and manure while municipal teams monitor scarcity and request manure for parks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>How FoodBridge Works</h2>
+        <p>Switch between our three operational pipelines to inspect every tracked stage.</p>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px;" id="workflow-tabs">
+        <button type="button" class="btn btn-primary btn-sm wf-tab-btn" data-wf="edible">Edible Food Flow</button>
+        <button type="button" class="btn btn-outline btn-sm wf-tab-btn" data-wf="waste">Organic Waste Flow</button>
+        <button type="button" class="btn btn-outline btn-sm wf-tab-btn" data-wf="scarcity">Scarcity Priority Flow</button>
+      </div>
+
+      <div id="wf-edible" class="grid-4 wf-panel">
+        <div class="card"><div class="step-num">1</div><h3 class="card-title">Hotel Submits</h3><p class="muted">Declares untouched food, future deadline, storage &amp; transport conditions, and optional photo.</p></div>
+        <div class="card"><div class="step-num">2</div><h3 class="card-title">NGO Accepts</h3><p class="muted">Nearby NGOs matched via Haversine distance accept or claim the batch and assign a volunteer.</p></div>
+        <div class="card"><div class="step-num">3</div><h3 class="card-title">Volunteer Delivers</h3><p class="muted">Progresses through Accepted &rarr; Picked Up &rarr; In Transit &rarr; Delivered with route map &amp; photo.</p></div>
+        <div class="card"><div class="step-num">4</div><h3 class="card-title">Distribution Confirmed</h3><p class="muted">NGO records people supported and closes the loop, updating live scarcity supply metrics.</p></div>
+      </div>
+
+      <div id="wf-waste" class="grid-4 wf-panel hidden">
+        <div class="card"><div class="step-num">1</div><h3 class="card-title">Waste Registered</h3><p class="muted">Hotel logs non-edible kitchen trimmings or spoiled produce as organic waste.</p></div>
+        <div class="card"><div class="step-num">2</div><h3 class="card-title">Collection Scheduled</h3><p class="muted">Matched to the nearest approved bio-reactor with vehicle ID and authorized personnel.</p></div>
+        <div class="card"><div class="step-num">3</div><h3 class="card-title">Received &amp; Processing</h3><p class="muted">Facility confirms Waste Collected &rarr; Received at Bio-Reactor &rarr; Processing batch created.</p></div>
+        <div class="card"><div class="step-num">4</div><h3 class="card-title">Biogas &amp; Manure</h3><p class="muted">Manager logs actual biogas (m&sup3;) and manure (kg) outputs; municipal teams request manure for parks.</p></div>
+      </div>
+
+      <div id="wf-scarcity" class="grid-4 wf-panel hidden">
+        <div class="card"><div class="step-num">1</div><h3 class="card-title">Demand Reported</h3><p class="muted">NGOs, volunteers, municipal staff, or community members submit area demand (kg &amp; people).</p></div>
+        <div class="card"><div class="step-num">2</div><h3 class="card-title">SQL Aggregation</h3><p class="muted">System aggregates demand vs. completed supply per area, active NGOs, and volunteers.</p></div>
+        <div class="card"><div class="step-num">3</div><h3 class="card-title">Priority Scored</h3><p class="muted">Computes Priority Score and classifies areas into Red (High), Orange (Medium), or Green.</p></div>
+        <div class="card"><div class="step-num">4</div><h3 class="card-title">Targeted Action</h3><p class="muted">Leaflet map and Chart.js charts guide food rescue toward the highest-need neighborhoods.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Edible Food Redistribution -->
+  <section class="section section-alt" id="edible">
+    <div class="container grid-2">
+      <div>
+        <span class="badge badge-green">Stream 1 &middot; Edible Meals</span>
+        <h2 style="color:var(--green-dark);margin:10px 0;">Edible Food Redistribution with Built-In Safety Enforcement</h2>
+        <p class="muted">
+          Every edible submission passes strict backend validation before entering the distribution queue:
+          expired deadlines are blocked, plate-leftover categories are rejected, and an explicit
+          <strong>"untouched, never served from plates"</strong> declaration is required alongside storage and transport conditions.
+        </p>
+        <p class="muted">
+          Volunteers follow a deterministic 6-step status flow (<strong>Pending &rarr; Accepted &rarr; Picked Up &rarr; In Transit &rarr; Delivered &rarr; Completed</strong>) with collection photo proof and interactive route previews.
+        </p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Scarcity-Aware Prioritization</h3>
+        <p class="muted">
+          Real-time shortage reports help NGOs and hotels direct surplus meals to districts with the highest unmet demand first.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <a href="/pages/scarcity.html" class="btn btn-primary btn-sm">Open Scarcity Map</a>
+          <a href="/pages/register.html" class="btn btn-outline btn-sm">Register Hotel / NGO</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Organic Waste Management -->
+  <section class="section section-tint" id="waste">
+    <div class="container grid-2">
+      <div class="card">
+        <h3 class="card-title">6-Stage Waste Chain of Custody</h3>
+        <p class="muted">
+          <strong>Waste Registered &rarr; Collection Scheduled &rarr; Waste Collected &rarr; Received at Bio-Reactor &rarr; Processing &rarr; Processing Completed</strong>
+        </p>
+        <p class="muted">Every transfer records vehicle info, assigned personnel, Haversine distance, and facility receipt timestamps.</p>
+      </div>
+      <div>
+        <span class="badge badge-amber">Stream 2 &middot; Non-Edible Organics</span>
+        <h2 style="color:var(--green-dark);margin:10px 0;">Organic Waste Management</h2>
+        <p class="muted">
+          Preparation trimmings, fruit/vegetable peels, and non-edible kitchen waste are diverted from landfills
+          to approved bio-reactor facilities through scheduled, auditable collections.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Bio-Reactor and Sustainability -->
+  <section class="section section-alt" id="bioreactor">
+    <div class="container">
+      <div class="section-header">
+        <h2>Bio-Reactor &amp; Sustainability</h2>
+        <p>
+          Facility managers record actual biogas (m&sup3;) and organic manure (kg) outputs per batch.
+          Municipal authorities monitor environmental impact with transparent, published assumptions and request manure for public parks.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="card-title">Batch Processing</h3>
+          <p class="muted">Each received waste collection generates a unique batch code tracked from anaerobic digestion start to completion.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Biogas Production &amp; Storage</h3>
+          <p class="muted">Daily and monthly reports track generated, stored, and utilized cubic meters of clean biogas.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Municipal Park Manure Loop</h3>
+          <p class="muted">Municipal authorities request organic manure stock directly from facilities for urban parks and nurseries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Impact Statistics (Live from SQLite) -->
+  <section class="section" id="impact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Live Platform Impact <span id="impact-demo-badge"></span></h2>
+        <p>Every figure below is queried directly from SQLite records (zero-state when empty).</p>
+      </div>
+      <div class="grid-4" id="impact-stats-grid">
+        <div class="stat-card"><div class="stat-value" id="stat-edible-kg">0 kg</div><div class="stat-label">Edible Food Redistributed</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-meals">0</div><div class="stat-label">Estimated Meals Served</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-people">0</div><div class="stat-label">People Supported</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-distributions">0</div><div class="stat-label">Completed Distributions</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-waste-kg">0 kg</div><div class="stat-label">Organic Waste Processed</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-biogas-m3">0 m&sup3;</div><div class="stat-label">Biogas Recorded</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-manure-kg">0 kg</div><div class="stat-label">Organic Manure Recorded</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-partners">0</div><div class="stat-label">Approved Orgs &amp; Volunteers</div></div>
+      </div>
+
+      <!-- Live Recent Activity Feed -->
+      <div class="grid-2" style="margin-top:28px;">
+        <div class="card">
+          <h3 class="card-title">Recent Completed Food Rescues</h3>
+          <div id="recent-rescues-list"><p class="muted">Loading recent rescues...</p></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Recent Completed Bio-Reactor Batches</h3>
+          <div id="recent-batches-list"><p class="muted">Loading recent batches...</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Our Partners (Example Placeholders) -->
+  <section class="section section-alt" id="partners">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Partners <span class="badge badge-grey">Example Placeholders</span></h2>
+        <p>Representative partner categories collaborating on FoodBridge (placeholder logos shown as examples).</p>
+      </div>
+      <div class="partner-grid">
+        <div class="partner-card"><strong style="color:var(--green-dark);">GreenLeaf Hospitality</strong><div class="muted" style="font-size:0.84rem;margin-top:4px;">Example Hotel Partner</div></div>
+        <div class="partner-card"><strong style="color:var(--green-dark);">HopePlate Foundation</strong><div class="muted" style="font-size:0.84rem;margin-top:4px;">Example NGO Partner</div></div>
+        <div class="partner-card"><strong style="color:var(--green-dark);">Metro Civic Authority</strong><div class="muted" style="font-size:0.84rem;margin-top:4px;">Example Municipal Partner</div></div>
+        <div class="partner-card"><strong style="color:var(--green-dark);">EcoGas Bio-Energy</strong><div class="muted" style="font-size:0.84rem;margin-top:4px;">Example Bio-Reactor Partner</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Call to Action -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Ready to Reduce Waste and Strengthen Local Food Security?</h2>
+        <p>Register your hotel, NGO, volunteer profile, municipal office, or bio-reactor facility to get started.</p>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <a href="/pages/register.html" class="btn btn-secondary">Create Account</a>
+          <a href="/pages/login.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.5);background:transparent;">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>FoodBridge</h4>
+          <p>Integrated food waste redistribution, scarcity monitoring, and bio-energy tracking platform.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <div><a href="/pages/scarcity.html">Food Scarcity Map</a></div>
+          <div><a href="/pages/analytics.html">Analytics &amp; Exports</a></div>
+          <div><a href="/pages/register.html">Partner Registration</a></div>
+          <div><a href="/pages/login.html">Role Login</a></div>
+        </div>
+        <div>
+          <h4>Contact Details</h4>
+          <div>Email: support@foodbridge.local</div>
+          <div>Phone: +91 80 4000 1234</div>
+          <div>Address: Civic Sustainability Hub, Bengaluru</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 FoodBridge Platform</span>
+        <span>Built with SQLite, Express, Leaflet &amp; Chart.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

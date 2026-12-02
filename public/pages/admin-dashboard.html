@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — FoodBridge</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">FB</span><span>FoodBridge</span></a>
+      <button type="button" class="nav-toggle" id="nav-toggle">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="/pages/scarcity.html">Scarcity Map</a>
+        <a href="/pages/analytics.html">Analytics &amp; Exports</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container dashboard-shell">
+    <div class="dashboard-header">
+      <div>
+        <h1>Administrator Dashboard</h1>
+        <p class="muted">Approve organizations, manage users, monitor operations, and configure scarcity thresholds.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Hotels / NGOs / Bio-Reactors</div><div class="kpi-val" id="kpi-orgs">0 / 0 / 0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Volunteers / Municipal</div><div class="kpi-val" id="kpi-people">0 / 0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Edible (kg) / Meals / Waste (kg)</div><div class="kpi-val" id="kpi-streams">0 / 0 / 0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active vs Completed Requests</div><div class="kpi-val" id="kpi-reqs">0 / 0</div></div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="orgs-tab">Organization Approvals</button>
+      <button type="button" class="tab-btn" data-tab="monitor-tab">Global Operations Monitor</button>
+      <button type="button" class="tab-btn" data-tab="users-tab">User Management &amp; Inactive</button>
+      <button type="button" class="tab-btn" data-tab="logs-tab">Activity Logs</button>
+      <button type="button" class="tab-btn" data-tab="settings-tab">Scarcity Settings</button>
+    </div>
+
+    <!-- Orgs Tab -->
+    <section id="orgs-tab" class="card tab-panel">
+      <h2 class="card-title">Organizations (Pending, Approved &amp; Rejected)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Type</th><th>City / District</th><th>Contact Email</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="orgs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Monitor Tab -->
+    <section id="monitor-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Global Operations Monitor</h2>
+      <div class="charts-grid">
+        <div>
+          <h3 style="color:var(--green-dark);margin-top:0;">Recent Volunteer Assignments</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Volunteer</th><th>Route</th><th>Food (kg)</th><th>Status</th></tr></thead>
+              <tbody id="mon-assign-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 style="color:var(--green-dark);margin-top:0;">Recent Waste Collections</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Hotel &rarr; Bio-Reactor</th><th>Waste (kg)</th><th>Vehicle</th><th>Status</th></tr></thead>
+              <tbody id="mon-waste-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Users Tab -->
+    <section id="users-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Users</h2>
+      <div class="toolbar">
+        <input type="text" id="u-search" placeholder="Search name or email..." />
+        <select id="u-role">
+          <option value="">All Roles</option>
+          <option value="admin">Admin</option>
+          <option value="hotel">Hotel</option>
+          <option value="ngo">NGO</option>
+          <option value="volunteer">Volunteer</option>
+          <option value="municipal">Municipal</option>
+          <option value="bioreactor">Bio-Reactor</option>
+        </select>
+        <label class="checkbox-row" style="align-items:center;">
+          <input type="checkbox" id="u-inactive" />
+          <span>Inactive only</span>
+        </label>
+        <button type="button" class="btn btn-outline btn-sm" id="u-filter-btn">Filter</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name &amp; Email</th><th>Role</th><th>Last Login</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+      <div id="users-pagination"></div>
+    </section>
+
+    <!-- Logs Tab -->
+    <section id="logs-tab" class="card tab-panel hidden">
+      <h2 class="card-title">System Activity Logs</h2>
+      <div class="toolbar">
+        <input type="text" id="log-search" placeholder="Search action, entity, user..." />
+        <button type="button" class="btn btn-outline btn-sm" id="log-filter-btn">Search</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Entity</th></tr></thead>
+          <tbody id="logs-tbody"></tbody>
+        </table>
+      </div>
+      <div id="logs-pagination"></div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section id="settings-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Scarcity Threshold Settings</h2>
+      <form id="settings-form" class="form-grid" style="max-width:520px;">
+        <div class="form-group"><label for="set-high">High Scarcity Threshold (Red)</label><input type="number" id="set-high" required /></div>
+        <div class="form-group"><label for="set-med">Medium Scarcity Threshold (Orange)</label><input type="number" id="set-med" required /></div>
+        <div class="form-group full"><button type="submit" class="btn btn-primary">Save Thresholds</button></div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

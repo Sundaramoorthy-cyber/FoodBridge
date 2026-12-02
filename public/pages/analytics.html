@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics &amp; Reports — FoodBridge</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">FB</span><span>FoodBridge</span></a>
+      <button type="button" class="nav-toggle" id="nav-toggle">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="/">Home</a>
+        <a href="/pages/scarcity.html">Scarcity Map</a>
+        <a href="/pages/analytics.html">Analytics</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container dashboard-shell">
+    <div class="dashboard-header">
+      <div>
+        <h1>Platform Analytics &amp; Exports</h1>
+        <p class="muted">All charts reflect live SQLite records across edible redistribution, scarcity, and bio-reactor operations.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <select id="granularity" style="width:auto;">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+        <a href="/api/analytics/export/csv" id="export-csv-btn" class="btn btn-secondary btn-sm hidden">Export CSV</a>
+        <a href="/api/analytics/export/pdf" id="export-pdf-btn" class="btn btn-primary btn-sm hidden">Export PDF</a>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <section class="card">
+        <h2 class="card-title">Donations Trend (Edible vs. Non-Edible kg)</h2>
+        <div class="chart-box"><canvas id="chart-donations"></canvas></div>
+      </section>
+      <section class="card">
+        <h2 class="card-title">Completed Distributions &amp; People Supported</h2>
+        <div class="chart-box"><canvas id="chart-distributions"></canvas></div>
+      </section>
+      <section class="card">
+        <h2 class="card-title">Area Scarcity Comparison (Demand vs. Supply kg)</h2>
+        <div class="chart-box"><canvas id="chart-scarcity"></canvas></div>
+      </section>
+      <section class="card">
+        <h2 class="card-title">Edible vs. Non-Edible Share (kg)</h2>
+        <div class="chart-box"><canvas id="chart-edible-share"></canvas></div>
+      </section>
+      <section class="card">
+        <h2 class="card-title">Biogas (m&sup3;) &amp; Manure (kg) Production</h2>
+        <div class="chart-box"><canvas id="chart-biogas-manure"></canvas></div>
+      </section>
+      <section class="card">
+        <h2 class="card-title">Volunteer &amp; NGO Performance</h2>
+        <div class="chart-box"><canvas id="chart-performance"></canvas></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/vendor/chartjs/chart.umd.js"></script>
+  <script type="module" src="/js/analytics.js"></script>
+</body>
+</html>

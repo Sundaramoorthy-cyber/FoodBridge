@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal Dashboard — FoodBridge</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand"><span class="brand-mark">FB</span><span>FoodBridge</span></a>
+      <button type="button" class="nav-toggle" id="nav-toggle">&#9776;</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="/pages/scarcity.html">Scarcity Map</a>
+        <a href="/pages/analytics.html">Analytics</a>
+      </nav>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container dashboard-shell">
+    <div class="dashboard-header">
+      <div>
+        <h1>Municipal Authority Dashboard</h1>
+        <p class="muted" id="mun-subtitle">Loading municipal authority...</p>
+      </div>
+      <div id="approval-badge-wrap"></div>
+    </div>
+
+    <div id="approval-banner" class="alert alert-warning hidden"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Total Diverted (Edible + Waste)</div><div class="kpi-val" id="kpi-diverted">0 kg</div></div>
+      <div class="kpi-card"><div class="kpi-label">CO&#8322;e Avoided (Est.)</div><div class="kpi-val" id="kpi-co2">0 kg</div></div>
+      <div class="kpi-card"><div class="kpi-label">Clean Energy Equivalent</div><div class="kpi-val" id="kpi-energy">0 kWh</div></div>
+      <div class="kpi-card"><div class="kpi-label">Fertilizer Offset</div><div class="kpi-val" id="kpi-fert">0 kg</div></div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="impact-tab">Environmental Impact &amp; Assumptions</button>
+      <button type="button" class="tab-btn" data-tab="scarcity-tab">Area Scarcity Reports</button>
+      <button type="button" class="tab-btn" data-tab="biowaste-tab">Waste, Biogas &amp; Manure</button>
+      <button type="button" class="tab-btn" data-tab="facilities-tab">Authorized Facilities</button>
+    </div>
+
+    <!-- Impact Tab -->
+    <section id="impact-tab" class="card tab-panel">
+      <h2 class="card-title">Environmental Impact Report (From Recorded SQLite Data)</h2>
+      <div class="charts-grid" style="margin-bottom:16px;">
+        <div class="card" style="box-shadow:none;background:var(--green-tint);">
+          <h3 style="margin-top:0;color:var(--green-dark);">Recorded System Totals</h3>
+          <ul id="recorded-list" style="margin:0;padding-left:18px;"></ul>
+        </div>
+        <div class="card" style="box-shadow:none;background:var(--grey-bg);">
+          <h3 style="margin-top:0;color:var(--green-dark);">Estimated Environmental Savings</h3>
+          <ul id="estimated-list" style="margin:0;padding-left:18px;"></ul>
+        </div>
+      </div>
+      <div class="alert alert-info" style="margin-bottom:0;">
+        <strong>Assumptions Panel (Transparent Methodology):</strong>
+        <ul id="assumptions-list" style="margin:8px 0 0;padding-left:18px;"></ul>
+      </div>
+    </section>
+
+    <!-- Scarcity Tab -->
+    <section id="scarcity-tab" class="card tab-panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 class="card-title" style="margin:0;">Area Scarcity Overview</h2>
+        <a href="/pages/scarcity.html" class="btn btn-secondary btn-sm">Open Full Scarcity Map</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>Demand (kg)</th><th>Supply (kg)</th><th>Shortage (kg)</th><th>Priority Score</th><th>Level</th></tr></thead>
+          <tbody id="mun-scarcity-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bio-Reactor & Waste Tab -->
+    <section id="biowaste-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Biogas Utilization &amp; Park Manure Requests</h2>
+      <div class="charts-grid">
+        <div>
+          <h3 style="color:var(--green-dark);margin-top:0;">Biogas Production Records</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Facility / Batch</th><th>Produced (m&sup3;)</th><th>Utilized (m&sup3;)</th><th>Action</th></tr></thead>
+              <tbody id="mun-biogas-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 style="color:var(--green-dark);margin-top:0;">Organic Manure Stock</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Facility / Batch</th><th>Produced / Stock (kg)</th><th>Municipal Status</th><th>Action</th></tr></thead>
+              <tbody id="mun-manure-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Tab -->
+    <section id="facilities-tab" class="card tab-panel hidden">
+      <h2 class="card-title">Authorized Facilities</h2>
+      <div id="facilities-content"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/municipal.js"></script>
+</body>
+</html>
